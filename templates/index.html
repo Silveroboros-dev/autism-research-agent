@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Autism Intervention Research Agent</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .category-c { border-left: 4px solid #22c55e; }
+        .category-b { border-left: 4px solid #eab308; }
+        .category-a { border-left: 4px solid #6b7280; }
+        .badge-c1 { background-color: #22c55e; color: white; }
+        .badge-c2 { background-color: #86efac; color: #166534; }
+        .badge-b { background-color: #fef08a; color: #854d0e; }
+        .badge-a { background-color: #e5e7eb; color: #374151; }
+        .evidence-bar { height: 8px; background: #e5e7eb; border-radius: 4px; overflow: hidden; }
+        .evidence-fill { height: 100%; transition: width 0.3s; }
+        .evidence-very-low .evidence-fill { width: 25%; background: #ef4444; }
+        .evidence-low .evidence-fill { width: 50%; background: #f97316; }
+        .evidence-moderate .evidence-fill { width: 75%; background: #eab308; }
+        .evidence-high .evidence-fill { width: 100%; background: #22c55e; }
+        .chat-message { max-width: 85%; }
+        .chat-user { margin-left: auto; background: #3b82f6; color: white; }
+        .chat-agent { margin-right: auto; background: #f3f4f6; }
+        .markdown-content h1 { font-size: 1.5em; font-weight: bold; margin: 1em 0 0.5em; }
+        .markdown-content h2 { font-size: 1.25em; font-weight: bold; margin: 1em 0 0.5em; }
+        .markdown-content h3 { font-size: 1.1em; font-weight: bold; margin: 0.75em 0 0.25em; }
+        .markdown-content ul { list-style: disc; margin-left: 1.5em; margin-bottom: 0.5em; }
+        .markdown-content ol { list-style: decimal; margin-left: 1.5em; margin-bottom: 0.5em; }
+        .markdown-content p { margin-bottom: 0.5em; }
+        .markdown-content strong { font-weight: 600; }
+        .markdown-content code { background: #e5e7eb; padding: 0.125em 0.25em; border-radius: 0.25em; font-size: 0.9em; }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm border-b">
+        <div class="max-w-7xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <div>
+                    <h1 class="text-xl font-bold text-gray-900">Autism Intervention Research Agent</h1>
+                    <p class="text-sm text-gray-500">Evidence-based intervention tracking</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <nav class="flex gap-2">
+                        <button onclick="showView('dashboard')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium bg-blue-100 text-blue-700" data-view="dashboard">Dashboard</button>
+                        <button onclick="showView('search')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100" data-view="search">Search</button>
+                        <button onclick="showView('trials')" class="nav-btn px-3 py-2 rounded-lg text-sm font-medium text-gray-600 hover:bg-gray-100" data-view="trials">Trials</button>
+                    </nav>
+                    <span id="lastUpdated" class="text-xs text-gray-400"></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 py-6">
+        <!-- Dashboard View -->
+        <div id="dashboard-view" class="view">
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Chat Interface -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border">
+                    <div class="p-4 border-b">
+                        <h2 class="font-semibold text-gray-900">Research Assistant</h2>
+                        <p class="text-xs text-gray-500">Ask about autism interventions, evidence, trials, or access pathways</p>
+                    </div>
+                    <div id="chatMessages" class="p-4 h-96 overflow-y-auto flex flex-col gap-3">
+                        <div class="chat-message chat-agent rounded-lg p-3 text-sm">
+                            <p>Welcome! I can help you research autism interventions with a strict evidence lens.</p>
+                            <p class="mt-2">Try asking:</p>
+                            <ul class="list-disc ml-4 mt-1 text-gray-600">
+                                <li>"What is FMT and what's the evidence for autism?"</li>
+                                <li>"What Category C interventions are available?"</li>
+                                <li>"Search for microbiome-related treatments"</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="p-4 border-t">
+                        <form id="chatForm" class="flex gap-2">
+                            <input
+                                type="text"
+                                id="chatInput"
+                                placeholder="Ask about interventions, evidence, or access..."
+                                class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            >
+                            <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition">
+                                Send
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Category Cards -->
+                <div class="space-y-4">
+                    <!-- Category C -->
+                    <div class="bg-white rounded-xl shadow-sm border category-c p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-semibold text-green-700">Category C - Available</h3>
+                            <span id="countC" class="badge-c1 px-2 py-0.5 rounded-full text-xs font-medium">0</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-3">Approved therapies, guideline-supported, or actively recruiting trials</p>
+                        <div id="listC" class="space-y-2 text-sm">
+                            <p class="text-gray-400 italic">No interventions yet</p>
+                        </div>
+                        <button onclick="filterByCategory('C')" class="mt-3 text-xs text-green-600 hover:underline">View all →</button>
+                    </div>
+
+                    <!-- Category B -->
+                    <div class="bg-white rounded-xl shadow-sm border category-b p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-semibold text-yellow-700">Category B - Early Stage</h3>
+                            <span id="countB" class="badge-b px-2 py-0.5 rounded-full text-xs font-medium">0</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-3">Pilots, preprints, Phase 1/2 trials - watch list</p>
+                        <div id="listB" class="space-y-2 text-sm">
+                            <p class="text-gray-400 italic">No interventions yet</p>
+                        </div>
+                        <button onclick="filterByCategory('B')" class="mt-3 text-xs text-yellow-600 hover:underline">View all →</button>
+                    </div>
+
+                    <!-- Category A -->
+                    <div class="bg-white rounded-xl shadow-sm border category-a p-4">
+                        <div class="flex items-center justify-between mb-3">
+                            <h3 class="font-semibold text-gray-600">Category A - Low Evidence</h3>
+                            <span id="countA" class="badge-a px-2 py-0.5 rounded-full text-xs font-medium">0</span>
+                        </div>
+                        <p class="text-xs text-gray-500 mb-3">Anecdotes, supplements, unproven claims</p>
+                        <div id="listA" class="space-y-2 text-sm">
+                            <p class="text-gray-400 italic">No interventions yet</p>
+                        </div>
+                        <button onclick="filterByCategory('A')" class="mt-3 text-xs text-gray-500 hover:underline">View all →</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Updates -->
+            <div class="mt-6 bg-white rounded-xl shadow-sm border p-4">
+                <h3 class="font-semibold text-gray-900 mb-3">Recent Updates</h3>
+                <div id="changelog" class="space-y-2 text-sm">
+                    <p class="text-gray-400 italic">No recent updates</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search View -->
+        <div id="search-view" class="view hidden">
+            <div class="bg-white rounded-xl shadow-sm border p-6">
+                <h2 class="font-semibold text-gray-900 mb-4">Search Interventions</h2>
+                <div class="flex gap-4 mb-6">
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search by name, type, or target..."
+                        class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                    <select id="categoryFilter" class="px-4 py-2 border rounded-lg">
+                        <option value="">All Categories</option>
+                        <option value="C1">C1 - Available Now</option>
+                        <option value="C2">C2 - Near Available</option>
+                        <option value="B">B - Early Stage</option>
+                        <option value="A">A - Low Evidence</option>
+                    </select>
+                    <button onclick="performSearch()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Search
+                    </button>
+                </div>
+                <div id="searchResults" class="space-y-4">
+                    <p class="text-gray-400 italic">Enter a search term to find interventions</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trials View -->
+        <div id="trials-view" class="view hidden">
+            <div class="bg-white rounded-xl shadow-sm border p-6">
+                <h2 class="font-semibold text-gray-900 mb-4">Clinical Trials Search</h2>
+                <p class="text-sm text-gray-500 mb-4">Search ClinicalTrials.gov for actively recruiting autism-related trials</p>
+                <div class="flex gap-4 mb-6">
+                    <input
+                        type="text"
+                        id="trialSearchInput"
+                        placeholder="e.g., FMT, microbiome, bumetanide..."
+                        class="flex-1 px-4 py-2 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
+                    >
+                    <button onclick="searchTrials()" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">
+                        Search Trials
+                    </button>
+                </div>
+                <div id="trialResults" class="space-y-4">
+                    <p class="text-gray-400 italic">Enter a search term to find clinical trials</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Intervention Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 bg-black bg-opacity-50 hidden items-center justify-center z-50">
+        <div class="bg-white rounded-xl max-w-3xl w-full mx-4 max-h-[90vh] overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-start mb-4">
+                    <h2 id="modalTitle" class="text-xl font-bold text-gray-900"></h2>
+                    <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+                <div id="modalContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="border-t mt-8 py-4">
+        <div class="max-w-7xl mx-auto px-4">
+            <p class="text-xs text-gray-500 text-center">
+                <strong>Disclaimer:</strong> This tool is for informational purposes only and does not constitute medical advice.
+                All clinical decisions should be made in consultation with qualified healthcare providers.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // State
+        let interventions = [];
+        let chatHistory = [];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            loadStats();
+            loadInterventions();
+            loadChangelog();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            document.getElementById('chatForm').addEventListener('submit', handleChat);
+            document.getElementById('searchInput').addEventListener('keyup', (e) => {
+                if (e.key === 'Enter') performSearch();
+            });
+        }
+
+        // Navigation
+        function showView(viewName) {
+            document.querySelectorAll('.view').forEach(v => v.classList.add('hidden'));
+            document.getElementById(`${viewName}-view`).classList.remove('hidden');
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-100', 'text-blue-700');
+                btn.classList.add('text-gray-600');
+            });
+            document.querySelector(`[data-view="${viewName}"]`).classList.add('bg-blue-100', 'text-blue-700');
+            document.querySelector(`[data-view="${viewName}"]`).classList.remove('text-gray-600');
+        }
+
+        // API Calls
+        async function loadStats() {
+            try {
+                const res = await fetch('/api/stats');
+                const data = await res.json();
+                document.getElementById('countC').textContent = (data.by_category.C1 || 0) + (data.by_category.C2 || 0);
+                document.getElementById('countB').textContent = data.by_category.B || 0;
+                document.getElementById('countA').textContent = data.by_category.A || 0;
+                if (data.last_updated) {
+                    document.getElementById('lastUpdated').textContent = `Updated: ${new Date(data.last_updated).toLocaleDateString()}`;
+                }
+            } catch (e) {
+                console.error('Failed to load stats:', e);
+            }
+        }
+
+        async function loadInterventions() {
+            try {
+                const res = await fetch('/api/interventions');
+                const data = await res.json();
+                interventions = data.interventions || [];
+                updateCategoryLists();
+            } catch (e) {
+                console.error('Failed to load interventions:', e);
+            }
+        }
+
+        async function loadChangelog() {
+            try {
+                const res = await fetch('/api/changelog?limit=5');
+                const data = await res.json();
+                const container = document.getElementById('changelog');
+                if (data.entries && data.entries.length > 0) {
+                    container.innerHTML = data.entries.map(entry => `
+                        <div class="flex items-center gap-2 text-gray-600">
+                            <span class="text-xs text-gray-400">${new Date(entry.date).toLocaleDateString()}</span>
+                            <span class="px-2 py-0.5 bg-gray-100 rounded text-xs">${entry.type}</span>
+                            <span>${entry.description}</span>
+                        </div>
+                    `).join('');
+                }
+            } catch (e) {
+                console.error('Failed to load changelog:', e);
+            }
+        }
+
+        function updateCategoryLists() {
+            const categories = {
+                'C': ['C1', 'C2'],
+                'B': ['B'],
+                'A': ['A']
+            };
+
+            for (const [key, cats] of Object.entries(categories)) {
+                const items = interventions.filter(i => cats.includes(i.classification?.category));
+                const container = document.getElementById(`list${key}`);
+                if (items.length > 0) {
+                    container.innerHTML = items.slice(0, 3).map(i => `
+                        <div class="cursor-pointer hover:bg-gray-50 p-2 rounded" onclick="showDetail('${i.id}')">
+                            <div class="flex items-center gap-2">
+                                <span class="font-medium">${i.name}</span>
+                                <span class="badge-${i.classification.category.toLowerCase()} px-1.5 py-0.5 rounded text-xs">${i.classification.category}</span>
+                            </div>
+                            <p class="text-xs text-gray-500">${i.type || ''}</p>
+                        </div>
+                    `).join('');
+                } else {
+                    container.innerHTML = '<p class="text-gray-400 italic">No interventions yet</p>';
+                }
+            }
+        }
+
+        // Chat
+        async function handleChat(e) {
+            e.preventDefault();
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addChatMessage(message, 'user');
+            input.value = '';
+
+            // Show loading
+            const loadingId = addChatMessage('Researching...', 'agent', true);
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ message, history: chatHistory })
+                });
+                const data = await res.json();
+
+                // Remove loading and add response
+                document.getElementById(loadingId)?.remove();
+                addChatMessage(data.response, 'agent');
+
+                // Update history
+                chatHistory.push({ role: 'user', content: message });
+                chatHistory.push({ role: 'assistant', content: data.response });
+
+            } catch (e) {
+                document.getElementById(loadingId)?.remove();
+                addChatMessage('Sorry, there was an error processing your request.', 'agent');
+            }
+        }
+
+        function addChatMessage(content, role, isLoading = false) {
+            const container = document.getElementById('chatMessages');
+            const id = `msg-${Date.now()}`;
+            const div = document.createElement('div');
+            div.id = id;
+            div.className = `chat-message chat-${role} rounded-lg p-3 text-sm ${isLoading ? 'animate-pulse' : ''}`;
+
+            // Simple markdown-like rendering
+            const formatted = content
+                .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                .replace(/^### (.*$)/gm, '<h3>$1</h3>')
+                .replace(/^## (.*$)/gm, '<h2>$1</h2>')
+                .replace(/^# (.*$)/gm, '<h1>$1</h1>')
+                .replace(/^- (.*$)/gm, '<li>$1</li>')
+                .replace(/(<li>.*<\/li>)/s, '<ul>$1</ul>')
+                .replace(/\n/g, '<br>');
+
+            div.innerHTML = `<div class="markdown-content">${formatted}</div>`;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+            return id;
+        }
+
+        // Search
+        async function performSearch() {
+            const query = document.getElementById('searchInput').value.trim();
+            const category = document.getElementById('categoryFilter').value;
+            const container = document.getElementById('searchResults');
+
+            if (!query && !category) {
+                container.innerHTML = '<p class="text-gray-400 italic">Enter a search term or select a category</p>';
+                return;
+            }
+
+            let url = '/api/interventions';
+            if (query) {
+                url = `/api/search?q=${encodeURIComponent(query)}`;
+            } else if (category) {
+                url = `/api/interventions?category=${category}`;
+            }
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+                const results = data.results || data.interventions || [];
+
+                if (results.length === 0) {
+                    container.innerHTML = '<p class="text-gray-400 italic">No interventions found</p>';
+                    return;
+                }
+
+                container.innerHTML = results.map(i => renderInterventionCard(i)).join('');
+            } catch (e) {
+                container.innerHTML = '<p class="text-red-500">Error searching interventions</p>';
+            }
+        }
+
+        function filterByCategory(cat) {
+            showView('search');
+            const filterEl = document.getElementById('categoryFilter');
+            if (cat === 'C') {
+                filterEl.value = 'C1';
+            } else {
+                filterEl.value = cat;
+            }
+            performSearch();
+        }
+
+        // Render
+        function renderInterventionCard(intervention) {
+            const cat = intervention.classification?.category || 'A';
+            const evidence = intervention.evidence?.quality || 'Unknown';
+            const evidenceClass = evidence.toLowerCase().replace(' ', '-');
+
+            return `
+                <div class="border rounded-lg p-4 hover:shadow-md transition cursor-pointer category-${cat.toLowerCase().charAt(0)}" onclick="showDetail('${intervention.id}')">
+                    <div class="flex items-center justify-between mb-2">
+                        <h3 class="font-semibold text-gray-900">${intervention.name}</h3>
+                        <span class="badge-${cat.toLowerCase()} px-2 py-1 rounded text-xs font-medium">${cat}</span>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-2">${intervention.type || 'Unknown type'}</p>
+                    <div class="flex items-center gap-4 text-xs text-gray-500">
+                        <span>Evidence: ${evidence}</span>
+                        <div class="evidence-bar w-24 evidence-${evidenceClass}">
+                            <div class="evidence-fill"></div>
+                        </div>
+                    </div>
+                    ${intervention.targets?.co_occurring?.length ? `
+                        <div class="mt-2 flex flex-wrap gap-1">
+                            ${intervention.targets.co_occurring.map(t => `<span class="bg-gray-100 px-2 py-0.5 rounded text-xs">${t}</span>`).join('')}
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Modal
+        function showDetail(id) {
+            const intervention = interventions.find(i => i.id === id);
+            if (!intervention) return;
+
+            document.getElementById('modalTitle').textContent = intervention.name;
+            document.getElementById('modalContent').innerHTML = renderDetailContent(intervention);
+            document.getElementById('detailModal').classList.remove('hidden');
+            document.getElementById('detailModal').classList.add('flex');
+        }
+
+        function closeModal() {
+            document.getElementById('detailModal').classList.add('hidden');
+            document.getElementById('detailModal').classList.remove('flex');
+        }
+
+        function renderDetailContent(i) {
+            return `
+                <div class="space-y-6">
+                    <!-- Classification -->
+                    <div class="flex items-center gap-4">
+                        <span class="badge-${(i.classification?.category || 'a').toLowerCase()} px-3 py-1 rounded-full font-medium">
+                            ${i.classification?.category || 'Unclassified'}
+                        </span>
+                        <span class="text-sm text-gray-500">${i.type || ''}</span>
+                    </div>
+
+                    <!-- Justification -->
+                    ${i.classification?.justification ? `
+                        <div class="bg-gray-50 p-3 rounded-lg">
+                            <p class="text-sm"><strong>Classification rationale:</strong> ${i.classification.justification}</p>
+                        </div>
+                    ` : ''}
+
+                    <!-- Targets -->
+                    ${i.targets ? `
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Targets</h4>
+                            ${i.targets.core_autism?.length ? `<p class="text-sm"><strong>Core autism:</strong> ${i.targets.core_autism.join(', ')}</p>` : ''}
+                            ${i.targets.co_occurring?.length ? `<p class="text-sm"><strong>Co-occurring:</strong> ${i.targets.co_occurring.join(', ')}</p>` : ''}
+                        </div>
+                    ` : ''}
+
+                    <!-- Mechanism -->
+                    ${i.mechanism ? `
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Mechanism</h4>
+                            ${i.mechanism.claimed ? `<p class="text-sm"><strong>Claimed:</strong> ${i.mechanism.claimed}</p>` : ''}
+                            ${i.mechanism.evidenced ? `<p class="text-sm"><strong>Evidenced:</strong> ${i.mechanism.evidenced}</p>` : ''}
+                            ${i.mechanism.uncertainty ? `<p class="text-sm text-orange-600"><strong>Uncertainty:</strong> ${i.mechanism.uncertainty}</p>` : ''}
+                        </div>
+                    ` : ''}
+
+                    <!-- Evidence -->
+                    ${i.evidence ? `
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Evidence</h4>
+                            <div class="flex items-center gap-2 mb-2">
+                                <span class="text-sm font-medium">Quality:</span>
+                                <span class="text-sm">${i.evidence.quality || 'Unknown'}</span>
+                                <div class="evidence-bar w-24 evidence-${(i.evidence.quality || 'very low').toLowerCase().replace(' ', '-')}">
+                                    <div class="evidence-fill"></div>
+                                </div>
+                            </div>
+                            ${i.evidence.best_human_evidence ? `
+                                <div class="bg-blue-50 p-3 rounded-lg text-sm">
+                                    <p><strong>Best evidence:</strong> ${i.evidence.best_human_evidence.study_type || ''}</p>
+                                    ${i.evidence.best_human_evidence.sample_size ? `<p>Sample size: ${i.evidence.best_human_evidence.sample_size}</p>` : ''}
+                                    ${i.evidence.best_human_evidence.summary ? `<p>${i.evidence.best_human_evidence.summary}</p>` : ''}
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+
+                    <!-- Safety -->
+                    ${i.safety ? `
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Safety</h4>
+                            ${i.safety.known_adverse_events?.length ? `
+                                <p class="text-sm"><strong>Adverse events:</strong> ${i.safety.known_adverse_events.join(', ')}</p>
+                            ` : ''}
+                            ${i.safety.contraindications?.length ? `
+                                <p class="text-sm text-red-600"><strong>Contraindications:</strong> ${i.safety.contraindications.join(', ')}</p>
+                            ` : ''}
+                            ${i.safety.warnings?.length ? `
+                                <div class="bg-red-50 p-3 rounded-lg mt-2">
+                                    <p class="text-sm text-red-700"><strong>Warnings:</strong> ${i.safety.warnings.join('; ')}</p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+
+                    <!-- Regulatory -->
+                    ${i.regulatory ? `
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Regulatory Status</h4>
+                            <div class="grid grid-cols-3 gap-4 text-sm">
+                                ${i.regulatory.fda_status ? `<div><strong>FDA:</strong> ${i.regulatory.fda_status}</div>` : ''}
+                                ${i.regulatory.ema_status ? `<div><strong>EMA:</strong> ${i.regulatory.ema_status}</div>` : ''}
+                                ${i.regulatory.swissmedic_status ? `<div><strong>Swissmedic:</strong> ${i.regulatory.swissmedic_status}</div>` : ''}
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    <!-- Access -->
+                    ${i.access ? `
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Access Pathway</h4>
+                            ${i.access.if_available ? `
+                                <div class="bg-green-50 p-3 rounded-lg text-sm">
+                                    <p><strong>Specialist:</strong> ${i.access.if_available.specialist_type || 'Various'}</p>
+                                    <p><strong>Availability:</strong> ${i.access.if_available.routine_or_niche || 'Unknown'}</p>
+                                    ${i.access.if_available.typical_pathway ? `<p>${i.access.if_available.typical_pathway}</p>` : ''}
+                                </div>
+                            ` : ''}
+                            ${i.access.if_near_available?.active_trials?.length ? `
+                                <div class="mt-2">
+                                    <p class="font-medium text-sm">Active Trials:</p>
+                                    ${i.access.if_near_available.active_trials.map(t => `
+                                        <div class="bg-yellow-50 p-2 rounded mt-1 text-sm">
+                                            <p><strong>${t.nct_id}</strong>: ${t.title}</p>
+                                            <p class="text-xs text-gray-600">${t.phase} | ${t.status} | ${t.locations?.join(', ') || 'Multiple locations'}</p>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            ` : ''}
+                        </div>
+                    ` : ''}
+
+                    <!-- Sources -->
+                    ${i.sources?.length ? `
+                        <div>
+                            <h4 class="font-semibold text-gray-900 mb-2">Sources</h4>
+                            <ul class="text-sm space-y-1">
+                                ${i.sources.map(s => `
+                                    <li>
+                                        <a href="${s.url}" target="_blank" class="text-blue-600 hover:underline">${s.url}</a>
+                                        <span class="text-xs text-gray-400">(${s.type}, Tier ${s.trust_tier})</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+        }
+
+        // Trials Search (placeholder - would integrate with ClinicalTrials.gov API)
+        async function searchTrials() {
+            const query = document.getElementById('trialSearchInput').value.trim();
+            const container = document.getElementById('trialResults');
+
+            if (!query) {
+                container.innerHTML = '<p class="text-gray-400 italic">Enter a search term</p>';
+                return;
+            }
+
+            // For now, use chat to search trials
+            container.innerHTML = '<p class="animate-pulse">Searching ClinicalTrials.gov...</p>';
+
+            try {
+                const res = await fetch('/api/chat', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        message: `Search for actively recruiting clinical trials on ClinicalTrials.gov for: ${query} AND autism. List the NCT numbers, titles, phases, and enrollment status. Focus on trials that are currently recruiting.`,
+                        history: []
+                    })
+                });
+                const data = await res.json();
+                container.innerHTML = `<div class="markdown-content text-sm">${data.response.replace(/\n/g, '<br>')}</div>`;
+            } catch (e) {
+                container.innerHTML = '<p class="text-red-500">Error searching trials</p>';
+            }
+        }
+
+        // Close modal on escape
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Close modal on background click
+        document.getElementById('detailModal').addEventListener('click', (e) => {
+            if (e.target.id === 'detailModal') closeModal();
+        });
+    </script>
+</body>
+</html>

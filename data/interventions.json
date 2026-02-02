@@ -1,0 +1,487 @@
+{
+  "meta": {
+    "last_updated": "2025-02-02",
+    "version": "1.0.0"
+  },
+  "interventions": [
+    {
+      "id": "risperidone",
+      "name": "Risperidone",
+      "type": "pharmacological",
+      "targets": {
+        "core_autism": [],
+        "co_occurring": ["irritability", "aggression", "self-injury", "tantrums"]
+      },
+      "mechanism": {
+        "claimed": "Atypical antipsychotic that modulates dopamine and serotonin receptors to reduce irritability and aggression",
+        "evidenced": "Dopamine D2 and serotonin 5-HT2A receptor antagonism reduces irritability-related behaviors in autism",
+        "uncertainty": "Does not address core autism symptoms (social communication, restricted interests); mechanism for irritability reduction not fully characterized"
+      },
+      "evidence": {
+        "quality": "High",
+        "best_human_evidence": {
+          "study_type": "Multiple RCTs",
+          "sample_size": 200,
+          "effect_size": "56.9% reduction in irritability scores vs 14.1% placebo",
+          "summary": "Large, well-designed RCTs demonstrated significant reduction in ABC-Irritability subscale scores. ~69% of children showed positive response."
+        },
+        "key_studies": [
+          {
+            "citation": "RUPP Autism Network, 2002, NEJM",
+            "pmid": "12151470",
+            "finding": "Significant reduction in irritability scores compared to placebo",
+            "limitations": "8-week duration; long-term safety data limited"
+          }
+        ]
+      },
+      "safety": {
+        "known_adverse_events": ["weight gain", "sedation", "hyperprolactinemia", "metabolic effects", "extrapyramidal symptoms"],
+        "contraindications": ["hypersensitivity to risperidone"],
+        "warnings": ["Metabolic monitoring required", "Weight gain common in pediatric populations"],
+        "safety_evidence_quality": "Moderate"
+      },
+      "regulatory": {
+        "fda_status": "approved",
+        "fda_indication": "Irritability associated with autistic disorder in children and adolescents aged 5-16 years",
+        "ema_status": "approved",
+        "swissmedic_status": "approved"
+      },
+      "classification": {
+        "category": "C1",
+        "justification": "FDA-approved since 2006 for irritability in autism. Strong RCT evidence. Widely available. Note: Does NOT treat core autism symptoms - only irritability/aggression.",
+        "last_reviewed": "2025-02-02"
+      },
+      "access": {
+        "if_available": {
+          "specialist_type": "Psychiatrist, developmental pediatrician, or neurologist",
+          "routine_or_niche": "routine",
+          "typical_pathway": "Prescription from psychiatrist or developmental pediatrician after evaluation. Regular monitoring of weight and metabolic parameters required."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.fda.gov/files/drugs/published/20-272S065-Risperidone-Clinical-CTDL-PREA.pdf",
+          "type": "regulatory",
+          "trust_tier": 1,
+          "accessed": "2025-02-02"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8206457/",
+          "type": "peer-reviewed",
+          "trust_tier": 2,
+          "accessed": "2025-02-02"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2025-02-02",
+          "change": "Initial entry"
+        }
+      ]
+    },
+    {
+      "id": "aripiprazole",
+      "name": "Aripiprazole (Abilify)",
+      "type": "pharmacological",
+      "targets": {
+        "core_autism": [],
+        "co_occurring": ["irritability", "aggression", "self-injury", "tantrums"]
+      },
+      "mechanism": {
+        "claimed": "Atypical antipsychotic with partial dopamine agonist activity to reduce irritability",
+        "evidenced": "Partial agonist at dopamine D2 and serotonin 5-HT1A receptors; antagonist at 5-HT2A receptors",
+        "uncertainty": "Does not address core autism symptoms; exact mechanism for behavioral improvements unclear"
+      },
+      "evidence": {
+        "quality": "High",
+        "best_human_evidence": {
+          "study_type": "Multiple RCTs",
+          "sample_size": 300,
+          "effect_size": "Significant improvement on ABC-Irritability subscale",
+          "summary": "Several placebo-controlled studies validated efficacy for irritability. Equally effective as risperidone but acts faster with fewer metabolic side effects."
+        },
+        "key_studies": [
+          {
+            "citation": "Marcus et al., 2009, J Am Acad Child Adolesc Psychiatry",
+            "pmid": "19318991",
+            "finding": "Significant reduction in irritability scores vs placebo at 8 weeks",
+            "limitations": "Long-term efficacy/safety data limited"
+          }
+        ]
+      },
+      "safety": {
+        "known_adverse_events": ["sedation", "weight gain", "fatigue", "drooling", "tremor"],
+        "contraindications": ["hypersensitivity to aripiprazole"],
+        "warnings": ["Lower risk of hyperprolactinemia than risperidone", "Weight monitoring still recommended"],
+        "safety_evidence_quality": "Moderate"
+      },
+      "regulatory": {
+        "fda_status": "approved",
+        "fda_indication": "Irritability associated with autistic disorder in children and adolescents aged 6-17 years",
+        "ema_status": "approved",
+        "swissmedic_status": "approved"
+      },
+      "classification": {
+        "category": "C1",
+        "justification": "FDA-approved since 2009 for irritability in autism. Strong RCT evidence. Widely available. Potentially better side effect profile than risperidone. Note: Does NOT treat core autism symptoms.",
+        "last_reviewed": "2025-02-02"
+      },
+      "access": {
+        "if_available": {
+          "specialist_type": "Psychiatrist, developmental pediatrician, or neurologist",
+          "routine_or_niche": "routine",
+          "typical_pathway": "Prescription from psychiatrist or developmental pediatrician after evaluation. Often preferred over risperidone due to lower metabolic risk."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3043611/",
+          "type": "peer-reviewed",
+          "trust_tier": 1,
+          "accessed": "2025-02-02"
+        },
+        {
+          "url": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2009/021436Orig1s027.pdf",
+          "type": "regulatory",
+          "trust_tier": 1,
+          "accessed": "2025-02-02"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2025-02-02",
+          "change": "Initial entry"
+        }
+      ]
+    },
+    {
+      "id": "leucovorin-cfd",
+      "name": "Leucovorin (for Cerebral Folate Deficiency)",
+      "type": "pharmacological",
+      "targets": {
+        "core_autism": ["social communication", "language"],
+        "co_occurring": ["speech delay", "motor difficulties"]
+      },
+      "mechanism": {
+        "claimed": "Bypasses folate transport defects to restore brain folate levels in patients with cerebral folate deficiency (CFD)",
+        "evidenced": "In patients with documented CFD (confirmed via CSF 5-MTHF levels or folate receptor antibodies), leucovorin restores cerebral folate",
+        "uncertainty": "Effectiveness in autism WITHOUT documented CFD is unproven. CFD affects only a subset of autistic individuals. FDA approval based on literature review, not large RCTs, which is controversial."
+      },
+      "evidence": {
+        "quality": "Low",
+        "best_human_evidence": {
+          "study_type": "Case series and small trials",
+          "sample_size": 48,
+          "effect_size": "85% showed some clinical benefit in case reports",
+          "summary": "Literature review of 23 publications (2009-2024) showed improvements in speech/communication. Largest controlled study had only 48 patients. Data is preliminary."
+        },
+        "key_studies": [
+          {
+            "citation": "Frye et al., 2018, Mol Psychiatry",
+            "pmid": "28895943",
+            "finding": "Improvements in verbal communication in subset with folate receptor autoantibodies",
+            "limitations": "Small sample; patient selection criteria varied; need for CFD confirmation"
+          }
+        ]
+      },
+      "safety": {
+        "known_adverse_events": ["generally well-tolerated", "rare allergic reactions"],
+        "contraindications": ["pernicious anemia (may mask B12 deficiency)"],
+        "warnings": ["Should only be used in patients with documented CFD", "High-dose use requires monitoring"],
+        "safety_evidence_quality": "Moderate"
+      },
+      "regulatory": {
+        "fda_status": "approved",
+        "fda_indication": "Cerebral folate deficiency (2025) - condition associated with autism in some individuals",
+        "ema_status": "not specifically approved for CFD/autism",
+        "swissmedic_status": "not specifically approved for CFD/autism"
+      },
+      "classification": {
+        "category": "C1",
+        "justification": "FDA approved for CFD (2025), which is associated with autism in a SUBSET of patients. Available now BUT requires proper diagnosis of CFD first. Evidence quality is low - approval was controversial and bypassed typical large RCT requirements.",
+        "last_reviewed": "2025-02-02"
+      },
+      "access": {
+        "if_available": {
+          "specialist_type": "Neurologist or metabolic specialist who can test for CFD",
+          "routine_or_niche": "niche",
+          "typical_pathway": "1) Get tested for cerebral folate deficiency (CSF 5-MTHF or folate receptor antibodies), 2) If CFD confirmed, neurologist can prescribe leucovorin. Not appropriate for all autism - only those with documented CFD."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.ajmc.com/view/leucovorin-treatment-expansion-for-autism-symptoms-under-fda-review",
+          "type": "other",
+          "trust_tier": 2,
+          "accessed": "2025-02-02"
+        },
+        {
+          "url": "https://www.biopharmadive.com/news/fda-gsk-wellcovorin-leucovorin-autism-cerebral-folate-deficiency/760840/",
+          "type": "other",
+          "trust_tier": 3,
+          "accessed": "2025-02-02"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2025-02-02",
+          "change": "Initial entry - noted controversial FDA approval process"
+        }
+      ]
+    },
+    {
+      "id": "fmt-autism",
+      "name": "Fecal Microbiota Transplant (FMT)",
+      "type": "microbiome",
+      "targets": {
+        "core_autism": ["social communication", "restricted behaviors"],
+        "co_occurring": ["GI symptoms", "constipation", "diarrhea", "abdominal pain"]
+      },
+      "mechanism": {
+        "claimed": "Restores healthy gut microbiome diversity, which may influence brain function via gut-brain axis; reduces GI symptoms which may secondarily improve behavior",
+        "evidenced": "Consistent improvements in GI symptoms demonstrated. Behavioral improvements reported but RCT results are inconsistent. Microbiome diversity increases post-FMT.",
+        "uncertainty": "Gut-brain axis mechanism in autism not fully established. Which microbiome changes matter is unknown. Behavioral improvements may be secondary to GI symptom relief rather than direct CNS effects. Optimal protocol (donor selection, dosing, route, duration) not established."
+      },
+      "evidence": {
+        "quality": "Low",
+        "best_human_evidence": {
+          "study_type": "RCTs with mixed results",
+          "sample_size": 103,
+          "effect_size": "No significant between-group difference on primary outcomes in largest RCT (Wan 2024)",
+          "summary": "Open-label studies show improvements in both GI and behavioral symptoms. However, the largest RCT (Wan 2024, n=103) found NO significant differences between FMT and placebo on primary outcomes (SRS-2, Vineland-3, ABC). Significant placebo effects observed."
+        },
+        "key_studies": [
+          {
+            "citation": "Wan et al., 2024, Clin Transl Med",
+            "pmid": "39295139",
+            "finding": "No significant difference between FMT and placebo on SRS-2 at weeks 9 and 17",
+            "limitations": "First large RCT; challenges earlier positive open-label findings"
+          },
+          {
+            "citation": "Kang et al., 2019, Scientific Reports",
+            "pmid": "30967657",
+            "finding": "Long-term improvements in GI and autism symptoms after MTT (microbiota transfer therapy)",
+            "limitations": "Open-label; no placebo control; small sample (n=18)"
+          }
+        ]
+      },
+      "safety": {
+        "known_adverse_events": ["temporary GI discomfort", "bloating", "cramping", "infection risk from donor material"],
+        "contraindications": ["immunocompromised patients", "active GI infection"],
+        "warnings": ["FDA requires IND for FMT except for C. difficile", "Donor screening critical to prevent pathogen transmission", "Long-term safety unknown"],
+        "safety_evidence_quality": "Low"
+      },
+      "regulatory": {
+        "fda_status": "investigational",
+        "fda_indication": "Only approved for recurrent C. difficile infection; investigational for autism",
+        "ema_status": "investigational for autism",
+        "swissmedic_status": "investigational"
+      },
+      "classification": {
+        "category": "B",
+        "justification": "Despite promising open-label studies, the largest RCT (2024) failed to show significant benefit over placebo for behavioral outcomes. Evidence is inconsistent. FMT for autism is NOT available through standard clinical practice - only via clinical trials. Classification: Early-Stage.",
+        "last_reviewed": "2025-02-02"
+      },
+      "access": {
+        "if_near_available": {
+          "active_trials": [
+            {
+              "nct_id": "NCT03408886",
+              "title": "Microbiota Transfer Therapy for Adults with ASD",
+              "phase": "Phase 2",
+              "status": "Active",
+              "locations": ["Arizona State University"],
+              "enrollment_criteria_summary": "Adults 18-60 with ASD and GI issues",
+              "contact": "ClinicalTrials.gov"
+            },
+            {
+              "nct_id": "NCT04182633",
+              "title": "FMT in Children with Autism Spectrum Disorder",
+              "phase": "Phase 2",
+              "status": "Recruiting",
+              "locations": ["Multiple sites"],
+              "enrollment_criteria_summary": "Children with ASD",
+              "contact": "ClinicalTrials.gov"
+            }
+          ],
+          "expanded_access": "Not available"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://onlinelibrary.wiley.com/doi/full/10.1002/ctm2.70006",
+          "type": "peer-reviewed",
+          "trust_tier": 1,
+          "accessed": "2025-02-02"
+        },
+        {
+          "url": "https://www.nature.com/articles/s41598-019-42183-0",
+          "type": "peer-reviewed",
+          "trust_tier": 2,
+          "accessed": "2025-02-02"
+        },
+        {
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10017995/",
+          "type": "peer-reviewed",
+          "trust_tier": 2,
+          "accessed": "2025-02-02"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2025-02-02",
+          "change": "Initial entry - classified as B due to inconsistent RCT results"
+        }
+      ]
+    },
+    {
+      "id": "bumetanide",
+      "name": "Bumetanide",
+      "type": "pharmacological",
+      "targets": {
+        "core_autism": ["social communication", "restricted behaviors"],
+        "co_occurring": ["sensory issues", "anxiety"]
+      },
+      "mechanism": {
+        "claimed": "Loop diuretic that reduces intracellular chloride, potentially restoring inhibitory GABA signaling which may be disrupted in autism",
+        "evidenced": "Mechanism plausible based on GABA/chloride hypothesis. Some studies show correlation between symptom improvement and GABA/glutamate ratio changes.",
+        "uncertainty": "Phase III trials FAILED to demonstrate benefit over placebo. GABA hypothesis in autism remains unproven. Development discontinued by sponsor."
+      },
+      "evidence": {
+        "quality": "Moderate",
+        "best_human_evidence": {
+          "study_type": "Phase III RCTs (negative)",
+          "sample_size": 1036,
+          "effect_size": "No significant difference from placebo on primary outcomes",
+          "summary": "Two large Phase III trials (SIGN 1, SIGN 2) failed to show benefit of bumetanide vs placebo for autism symptoms. Sponsor discontinued development. Meta-analysis shows small effects but clinical significance unclear."
+        },
+        "key_studies": [
+          {
+            "citation": "Sprengers et al., 2021, J Am Acad Child Adolesc Psychiatry",
+            "pmid": "32730977",
+            "finding": "No superiority over placebo on primary outcome (SRS-2)",
+            "limitations": "Negative trial; some secondary outcomes positive"
+          },
+          {
+            "citation": "Crutel et al., 2023, Autism Research",
+            "pmid": "37794745",
+            "finding": "Phase III trials did not meet primary endpoints",
+            "limitations": "Development discontinued"
+          }
+        ]
+      },
+      "safety": {
+        "known_adverse_events": ["polyuria", "hypokalemia (51%)", "dehydration", "orthostatic hypotension (36%)"],
+        "contraindications": ["severe electrolyte imbalance", "anuria"],
+        "warnings": ["Requires electrolyte monitoring", "Potassium supplementation often needed"],
+        "safety_evidence_quality": "Moderate"
+      },
+      "regulatory": {
+        "fda_status": "not approved for autism",
+        "fda_indication": "Approved as diuretic for edema; NOT approved for autism",
+        "ema_status": "not approved for autism",
+        "swissmedic_status": "not approved for autism"
+      },
+      "classification": {
+        "category": "B",
+        "justification": "Despite initial promise, Phase III trials failed. Development discontinued. Not recommended for clinical use in autism outside of research settings. Some meta-analyses show small effects, but evidence overall does not support efficacy.",
+        "last_reviewed": "2025-02-02"
+      },
+      "access": {
+        "if_near_available": {
+          "active_trials": [],
+          "expanded_access": "Not available - development discontinued"
+        }
+      },
+      "sources": [
+        {
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37794745/",
+          "type": "peer-reviewed",
+          "trust_tier": 1,
+          "accessed": "2025-02-02"
+        },
+        {
+          "url": "https://www.sciencedirect.com/science/article/abs/pii/S1750946724000382",
+          "type": "peer-reviewed",
+          "trust_tier": 2,
+          "accessed": "2025-02-02"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2025-02-02",
+          "change": "Initial entry - noted Phase III failures and discontinued development"
+        }
+      ]
+    },
+    {
+      "id": "probiotics-autism",
+      "name": "Probiotics",
+      "type": "microbiome",
+      "targets": {
+        "core_autism": [],
+        "co_occurring": ["GI symptoms", "anxiety", "irritability"]
+      },
+      "mechanism": {
+        "claimed": "Restore healthy gut microbiome balance, reduce gut inflammation, and influence brain function via gut-brain axis",
+        "evidenced": "Modest effects on gut microbiome composition (e.g., increased Bifidobacteria). Effects on behavioral symptoms inconsistent across studies.",
+        "uncertainty": "Which strains matter? Optimal dosing? Duration? Effects on core autism symptoms not demonstrated."
+      },
+      "evidence": {
+        "quality": "Low",
+        "best_human_evidence": {
+          "study_type": "Multiple small RCTs",
+          "sample_size": 100,
+          "effect_size": "SMD = -0.05 for ASD (very small effect)",
+          "summary": "Meta-analysis of gut microbiota-based interventions showed small overall benefit (SMD = -0.12) but ASD-specific effect was minimal (SMD = -0.05). 8-week duration showed best results. Effects on GI symptoms more consistent than behavioral effects."
+        },
+        "key_studies": [
+          {
+            "citation": "Systematic review, 2025, Psychology Health & Medicine",
+            "pmid": "pending",
+            "finding": "Small but significant overall benefit; ADHD responded better than ASD",
+            "limitations": "High heterogeneity; small samples; varied strains"
+          }
+        ]
+      },
+      "safety": {
+        "known_adverse_events": ["generally well-tolerated", "occasional GI discomfort", "bloating"],
+        "contraindications": ["immunocompromised patients should consult physician"],
+        "warnings": ["Quality varies widely between products", "Not regulated as medications"],
+        "safety_evidence_quality": "Moderate"
+      },
+      "regulatory": {
+        "fda_status": "dietary supplement (not evaluated)",
+        "fda_indication": "N/A - not regulated as drug",
+        "ema_status": "N/A",
+        "swissmedic_status": "N/A"
+      },
+      "classification": {
+        "category": "A",
+        "justification": "Very small effect sizes for autism symptoms (SMD = -0.05). No consistent evidence of benefit for core autism symptoms. Available over-the-counter but evidence does not support use specifically for autism. May help GI symptoms in some individuals.",
+        "last_reviewed": "2025-02-02"
+      },
+      "access": {
+        "if_available": {
+          "specialist_type": "N/A - available over the counter",
+          "routine_or_niche": "routine",
+          "typical_pathway": "Available without prescription. If considering, discuss with healthcare provider to select appropriate strains and rule out contraindications."
+        }
+      },
+      "sources": [
+        {
+          "url": "https://www.tandfonline.com/doi/full/10.1080/13548506.2025.2565181",
+          "type": "peer-reviewed",
+          "trust_tier": 2,
+          "accessed": "2025-02-02"
+        }
+      ],
+      "changelog": [
+        {
+          "date": "2025-02-02",
+          "change": "Initial entry - classified as A due to minimal effect size"
+        }
+      ]
+    }
+  ]
+}
